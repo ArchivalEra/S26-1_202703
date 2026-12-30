@@ -48,7 +48,7 @@ test('构建产物中的工具页共用 shirone-reader 外壳并符合五合一�
     assert.match(html, /<nav class="top-bar-breadcrumbs" aria-label="当前路径">/, '缺少顶栏面包屑');
     assert.match(html, /<a href="\.\.\/\.\.\/工具包\/" data-path="工具包\/">工具包<\/a>/, '面包屑缺少可点工具包父链');
     assert.match(html, new RegExp(`aria-current="page">${spec.title}</span>`), '面包屑缺少当前工具页');
-    assert.match(html, new RegExp(`<title>${spec.title} \\| S26-1 课程知识库</title>`), '五合一：<title> 不一致');
+    assert.match(html, new RegExp(`<title>${spec.title} \\| S26-1_202703</title>`), '五合一：<title> 不一致');
     assert.match(html, new RegExp(`<h1 id="bank-title">${spec.title}</h1>`), '五合一：H1 不一致');
     assert.match(html, new RegExp(`data-site-path="${spec.dir}/"`), '五合一：网址末段不一致');
     assert.match(html, /id="stale-page-indicator"/, '缺少顶栏旧页更新指示器');

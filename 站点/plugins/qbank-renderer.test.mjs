@@ -200,7 +200,7 @@ function createFakeDom() {
   byId.get('mode').value = 'all';
 
   const document = {
-    title: '自定义题库 | S26-1 课程知识库',
+    title: '自定义题库 | S26-1_202703',
     body: makeEl('body'),
     activeElement: null,
     createElement: (tag) => new FakeNode(1, tag),

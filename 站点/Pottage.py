@@ -5,8 +5,8 @@
 1. 先缓存本地同级目录 Birthright.html 的识别码（若存在），随后无论如何都会抓取一次远端 Birthright.html；
    任何网络异常或非 200 响应一律报错 fetch failed 并退出。
 2. 比对缓存识别码与新抓识别码：
-   - 一致且子目录「S26-1课程知识库Pottage载体」存在：刷新同级 Birthright.html，不下载大包；
-   - 缺失或变化：下载 Pottage.tar.zst，删除子目录「S26-1课程知识库Pottage载体」，
+   - 一致且子目录「S26-1_202703Pottage载体」存在：刷新同级 Birthright.html，不下载大包；
+   - 缺失或变化：下载 Pottage.tar.zst，删除子目录「S26-1_202703Pottage载体」，
      写入新版同级 Birthright.html，并解压 Pottage.tar.zst 为该子目录。
 
 弱网策略（单连接，不做多线程分片——整包约 ~3.2 MB，瓶颈是链路停滞而非并发）：
@@ -43,7 +43,7 @@ from urllib.parse import quote, unquote, urlsplit, urlunsplit
 
 DEFAULT_BIRTHRIGHT_URL = "https://isui.ren/repo/S26-1_202703/machine/Birthright.html"
 CANONICAL_MACHINE_BASE = "https://isui.ren/repo/S26-1_202703/machine/"
-CARRIER_DIR_NAME = "S26-1课程知识库Pottage载体"
+CARRIER_DIR_NAME = "S26-1_202703Pottage载体"
 ARCHIVE_NAME = "Pottage.tar.zst"
 HTTP_TIMEOUT = 3.0  # 单次连接/读取停滞超时：超过即断开重连续传
 CHUNK_BYTES = 64 * 1024

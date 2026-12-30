@@ -18,7 +18,7 @@ const DIST = path.join(SITE_DIR, 'dist');
 const POTTAGE_SRC = path.join(SITE_DIR, 'Pottage.py');
 const POTTAGE_DIST = path.join(DIST, 'machine', 'Pottage.py');
 const POTTAGE_ARCHIVE = path.join(DIST, 'machine', 'Pottage.tar.zst');
-const CARRIER = 'S26-1课程知识库Pottage载体';
+const CARRIER = 'S26-1_202703Pottage载体';
 
 function tarOct(n, len) {
   return n.toString(8).padStart(len - 1, '0') + '\0';

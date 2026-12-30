@@ -439,11 +439,11 @@ for (const relPath of TARGET_FILES) {
 const SITE_PAGE_PATHS = TARGET_FILES.map((p) => htmlPathOf(p));
 
 // 站点名（唯一产地）。页面 title 后缀、侧栏品牌、移动端大标题都取它。
-const SITE_NAME = 'S26-1 课程知识库';
+const SITE_NAME = 'S26-1_202703';
 
 // 3. Define navigation structure
 // ⚠️ 2026-10-29 站长定案：**侧栏不挂「首页」项**。回首页由侧栏顶部的品牌区块
-// （`.sidebar-brand`）与大标题「S26-1 课程知识库」分担，面包屑的「首页」直接指 `/`。
+// （`.sidebar-brand`）与大标题「S26-1_202703」分担，面包屑的「首页」直接指 `/`。
 // 侧栏若也有首页项，就会有两条指向同一页的链接、且形态不一（`/` 与 `index.html`）
 // ——「网址 / 侧栏 / 面包屑」四条一致就永远差这一格。去掉它，隐患消失。
 const NAV_STRUCTURE = [
@@ -1579,7 +1579,7 @@ for (const relPath of TARGET_FILES) {
     // `data-path` 与 `href` 同形（都是网址形态）：site-root 与 SPA 用它拼 URL，
     // 二者若形态不同，线上就会分叉成两个网址。
     // ⚠️ **不挂「首页」crumb**（2026-10-30 站长定案，此前 10-29 只做了一半）：
-    // `/` 就是「S26-1 课程知识库」那一页本身，面包屑再写一格「首页」是把同一件事
+    // `/` 就是「S26-1_202703」那一页本身，面包屑再写一格「首页」是把同一件事
     // 说两遍、还多一条与网址末段不逐字相同的链接（`首页` vs ``）。
     // 回首页由侧栏品牌区块与大标题承担。于是面包屑首项恒为 `课程总览`，
     // 与网址逐段对齐：面包屑有几格 = 网址有几层目录。
@@ -1621,7 +1621,7 @@ for (const relPath of TARGET_FILES) {
     // 网址是 `…/作业/index.html`，而读者看到的层级就是「作业」——加 index 是多一层噪声。
     const segs2 = relPath.replace(/\.md$/, '').split('/');
     const isIndexPage = segs2[segs2.length - 1] === 'index';
-    // 首页（网址就是 `/`）**不挂面包屑**——它自己就是根，再写一个「S26-1 课程知识库」
+    // 首页（网址就是 `/`）**不挂面包屑**——它自己就是根，再写一个「S26-1_202703」
     // 是同一句话重复一遍。侧栏没有首页项、品牌与大标题已承担回首页，
     // 面包屑在首页上没有需要表达的层级。2026-10-29 站长定案的直接推论。
     const isRootPage = relPath === 'README.md';
@@ -2256,12 +2256,12 @@ a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
-<h1>Birthright · S26-1 课程知识库 /machine/ 镜像目录</h1>
+<h1>Birthright · S26-1_202703 /machine/ 镜像目录</h1>
 <p>每条都是完整网址，直接可取。整页 JSON 里是渲染前的源文（正文 + TeX 原文 + 图片完整 URL）。</p>
 <p>页面太大取不全时，改取同名的目录下的 <code>_index.json</code>：它按小节列出每片（heading / 字数 / 文件名），挑中哪片就取 <code>&lt;页面&gt;/&lt;file&gt;</code>。</p>
 <p>符号词典与课程包链规则见 <a href="${machineBase}symbols/index.json">${machineBase}symbols/index.json</a>（每页 JSON 亦附带本页生效 <code>symbols</code> 上下文）。</p>
 <p>内置题库（<code>.jsonl.txt</code>）索引见 <a href="${machineBase}banks/index.json">${machineBase}banks/index.json</a>（已一并打入 <code>Pottage.tar.zst</code>，工具页与 <code>Pottage.py</code> 共用一份）。</p>
-<p>无 <code>webfetch</code> 仅本地 <code>read</code> 时，可用并列路径 <a href="${machineBase}Pottage.py">${machineBase}Pottage.py</a>（<code>python3 Pottage.py</code>）检查同级 <code>Birthright.html</code> 识别码（<code>${machineHash}</code>），有更新时自动下载 <a href="${machineBase}Pottage.tar.zst">${machineBase}Pottage.tar.zst</a> 并重建 <code>S26-1课程知识库Pottage载体</code> 文件夹。</p>
+<p>无 <code>webfetch</code> 仅本地 <code>read</code> 时，可用并列路径 <a href="${machineBase}Pottage.py">${machineBase}Pottage.py</a>（<code>python3 Pottage.py</code>）检查同级 <code>Birthright.html</code> 识别码（<code>${machineHash}</code>），有更新时自动下载 <a href="${machineBase}Pottage.tar.zst">${machineBase}Pottage.tar.zst</a> 并重建 <code>S26-1_202703Pottage载体</code> 文件夹。</p>
 <pre>${treeText.replace(/&lt;/, '&lt;')}</pre>
 </body>
 </html>

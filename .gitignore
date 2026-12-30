@@ -49,6 +49,7 @@
 !/reflect-local/check_markdown.py
 !/reflect-local/check_math_commands.py
 !/reflect-local/check_page_identity.py
+!/reflect-local/check_site_contract.py
 !/reflect-local/check_repo_rules.py
 !/reflect-local/check_study.py
 !/reflect-local/check_tools_untracked.py

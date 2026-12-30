@@ -14,6 +14,7 @@
     {"argv": ["{python}", "reflect-local/check_markdown.py"], "continue": true},
     {"argv": ["{python}", "reflect-local/check_math_commands.py"], "continue": true},
     {"argv": ["{python}", "reflect-local/check_page_identity.py"], "continue": true},
+    {"argv": ["{python}", "reflect-local/check_site_contract.py"], "continue": true},
     {"argv": ["{python}", "reflect-local/check_repo_rules.py"], "continue": true},
     {"argv": ["{python}", "reflect-local/check_study.py"], "continue": true},
     {"argv": ["{python}", "reflect-local/check_tools_untracked.py"], "continue": true},

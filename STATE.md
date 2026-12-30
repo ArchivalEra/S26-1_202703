@@ -46,13 +46,14 @@
 | 10 | `reflect-local/check_markdown.py` | 并行 (`continue`) | -- |
 | 11 | `reflect-local/check_math_commands.py` | 并行 (`continue`) | -- |
 | 12 | `reflect-local/check_page_identity.py` | 并行 (`continue`) | -- |
-| 13 | `reflect-local/check_repo_rules.py` | 并行 (`continue`) | -- |
-| 14 | `reflect-local/check_study.py` | 并行 (`continue`) | -- |
-| 15 | `reflect-local/check_tools_untracked.py` | 并行 (`continue`) | -- |
-| 16 | `reflect-local/check_transcript_privacy.py` | 并行 (`continue`) | -- |
-| 17 | `reflect-local/check_walkthrough.py` | 并行 (`continue`) | -- |
-| 18 | `zreflect/check_facts_replay.py` | 屏障 | -- |
-| 19 | `zreflect/check_questions.py` | 屏障 | -- |
+| 13 | `reflect-local/check_site_contract.py` | 并行 (`continue`) | -- |
+| 14 | `reflect-local/check_repo_rules.py` | 并行 (`continue`) | -- |
+| 15 | `reflect-local/check_study.py` | 并行 (`continue`) | -- |
+| 16 | `reflect-local/check_tools_untracked.py` | 并行 (`continue`) | -- |
+| 17 | `reflect-local/check_transcript_privacy.py` | 并行 (`continue`) | -- |
+| 18 | `reflect-local/check_walkthrough.py` | 并行 (`continue`) | -- |
+| 19 | `zreflect/check_facts_replay.py` | 屏障 | -- |
+| 20 | `zreflect/check_questions.py` | 屏障 | -- |
 
-19 gates.
+20 gates.
 <!-- /AUTO:GATES -->
