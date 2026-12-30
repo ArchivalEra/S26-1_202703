@@ -1,0 +1,14 @@
+{
+  "ci": {
+    "collect": {
+      "staticDistDir": "./dist",
+      "url": ["http://localhost/index.html"]
+    },
+    "assert": {
+      "assertions": {
+        "resource-summary:script:count": ["warn", { "maxNumericValue": 3 }],
+        "resource-summary:stylesheet:count": ["warn", { "maxNumericValue": 3 }]
+      }
+    }
+  }
+}

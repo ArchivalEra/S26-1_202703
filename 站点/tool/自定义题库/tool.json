@@ -1,0 +1,20 @@
+{
+  "title": "自定义题库",
+  "route": "工具包/自定义题库/",
+  "description": "S26-1_202703 本地 JSONL 自定义题库检索工具，支持选择/拖入本地 .jsonl 文件，内置离线 KaTeX 与电路图渲染。",
+  "parent": {
+    "label": "工具包",
+    "path": "工具包/"
+  },
+  "slashOwner": "tool",
+  "hasMath": true,
+  "fragment": "fragment.html",
+  "styles": [
+    "../_shared/qbank-search/tool.css"
+  ],
+  "scripts": [
+    "../_shared/qbank-search/tool.js"
+  ],
+  "data": [],
+  "banks": []
+}
