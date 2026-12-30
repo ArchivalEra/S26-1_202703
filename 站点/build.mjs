@@ -169,11 +169,12 @@ console.log(`[build] Copied offline assets to dist/assets/`);
   const licJsonSrc = path.join(SITE_DIR, 'licenses.json');
   if (fs.existsSync(licJsonSrc)) {
     const resolveBuildCommitSha = () => {
+      const shaRe = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/i;
       const envSha = (process.env.GITHUB_SHA || '').trim();
-      if (/^[0-9a-f]{40}$/i.test(envSha)) return envSha.toLowerCase();
+      if (shaRe.test(envSha)) return envSha.toLowerCase();
       try {
         const headSha = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim();
-        if (/^[0-9a-f]{40}$/i.test(headSha)) return headSha.toLowerCase();
+        if (shaRe.test(headSha)) return headSha.toLowerCase();
       } catch { /* fallback to source tag */ }
       return null;
     };

@@ -76,11 +76,11 @@ _IMMUTABLE_SOURCE_PATH_RE = re.compile(
     re.IGNORECASE,
 )
 _COMMIT_SHA_PATH_RE = re.compile(
-    r"(?:/(?:tree|blob|commits?|src/commit)/[0-9a-f]{40}(?:/|$)"
-    r"|/archive/[0-9a-f]{40}\.(?:tar\.gz|tgz|zip)$)",
+    r"(?:/(?:tree|blob|commits?|src/commit)/(?:[0-9a-f]{40}|[0-9a-f]{64})(?:/|$)"
+    r"|/archive/(?:[0-9a-f]{40}|[0-9a-f]{64})\.(?:tar\.gz|tgz|zip)$)",
     re.IGNORECASE,
 )
-_COMMIT_SHA_QUERY_RE = re.compile(r"(?:^|&)(?:rev|commit)=[0-9a-f]{40}(?:&|$)", re.IGNORECASE)
+_COMMIT_SHA_QUERY_RE = re.compile(r"(?:^|&)(?:rev|commit)=(?:[0-9a-f]{40}|[0-9a-f]{64})(?:&|$)", re.IGNORECASE)
 _IMMUTABLE_QUERY_RE = re.compile(r"(?:^|&)(?:rev|tag|id|commit|version)=[^&]+", re.IGNORECASE)
 _PERMISSIVE_DATA_LICS = frozenset({"CC-BY-4.0", "CC-BY-3.0", "ODC-By-1.0"})
 _UNIVERSAL_DATA_LICS = frozenset({"CC0-1.0", "PDDL-1.0", "Unlicense"})
@@ -461,7 +461,7 @@ def _check_root(doc, base_dir, ok):
 
 def _check_source_value(src, copyleft, rule, prefix, ok, require_commit=False):
     if copyleft:
-        msg = ("copyleft rolling source must pin a 40-hex commit SHA https:// URL"
+        msg = ("copyleft rolling source must pin a 40-hex or 64-hex commit SHA https:// URL"
                if require_commit else
                "copyleft source must pin an immutable https:// tag, commit, or archive")
         ok(f"{rule} {prefix} copyleft requires immutable https:// source", repr(src)[:60],
@@ -777,6 +777,9 @@ def _selftest_profiles_and_rules(t):
     }
     _, p_roll_ok = check(sha_doc, profile="rolling")
     t("rolling profile accepts 40-hex commit SHA source + font subpath -> pass", not p_roll_ok)
+    sha256_doc = dict(sha_doc, source="https://github.com/example/app/tree/" + ("b" * 64))
+    _, p_roll_256 = check(sha256_doc, profile="rolling")
+    t("rolling profile accepts 64-hex SHA-256 commit source -> pass", not p_roll_256)
 
 
 def _selftest_l2_core(t):
