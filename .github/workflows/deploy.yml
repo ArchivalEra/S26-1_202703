@@ -46,7 +46,7 @@ jobs:
           version: 12
 
       - name: Set up Node.js
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           # node 26（26.12.1 起）：2026-10 安全修复线（Brotli RCE / DNS /
           # TLS ×2 四项全修）；check-latest 防 runner 镜像缓存滞后（act 下跳过联网探测）。
